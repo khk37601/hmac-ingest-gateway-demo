@@ -1,0 +1,13 @@
+# 진짜 SKIP LOCKED 동작 확인용 Postgres.
+#   docker compose up -d db
+#   GATEWAY_DATABASE_URL=postgresql+asyncpg://gw:gw@localhost:5432/gw \
+#     python scripts/demo_skip_locked.py
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: gw
+      POSTGRES_PASSWORD: gw
+      POSTGRES_DB: gw
+    ports:
+      - "5432:5432"
